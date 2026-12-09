@@ -1,0 +1,6 @@
+!YS-v0
+
+defn is-armstrong-number(number):
+  s =: number:str
+  number ==: !:sum
+    for d s: d:str:I ** s.#
