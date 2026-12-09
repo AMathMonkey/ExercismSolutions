@@ -1,0 +1,22 @@
+var fail
+
+a:new
+( dup "{" s:= ) a:push ( drop "}" ' a:push rop! ) a:push
+( dup "[" s:= ) a:push ( drop "]" ' a:push rop! ) a:push
+( dup "(" s:= ) a:push ( drop ")" ' a:push rop! ) a:push
+( dup "}" s:= ) a:push ( r@ a:pop nip "" ?: s:= !if true fail ! break then ) a:push
+( dup "]" s:= ) a:push ( r@ a:pop nip "" ?: s:= !if true fail ! break then ) a:push
+( dup ")" s:= ) a:push ( r@ a:pop nip "" ?: s:= !if true fail ! break then ) a:push 
+( drop ) a:push
+var, cond
+
+: paired? \ s -- T
+  false fail !
+  a:new >r
+  ( 
+    "" swap s:+
+    cond @ a:when
+  ) s:each!
+  fail @ if rdrop false ;then
+  r> a:_len 0 n:=
+;
