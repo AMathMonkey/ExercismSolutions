@@ -1,0 +1,22 @@
+specify 'earthYear 31557600`second
+specify 'mercuryYear 0.2408467`earthYear
+specify 'venusYear 0.61519726`earthYear
+specify 'marsYear 1.8808158`earthYear
+specify 'jupiterYear 11.862615`earthYear
+specify 'saturnYear 29.447498`earthYear
+specify 'uranusYear 84.016846`earthYear
+specify 'neptuneYear 164.79132`earthYear
+
+ageOn: function [planet :literal seconds :quantity] [
+    case planet [
+        'mercury -> in`mercuryYear seconds
+        'venus -> in`venusYear seconds
+        'earth -> in`earthYear seconds
+        'mars -> in`marsYear seconds
+        'jupiter -> in`jupiterYear seconds
+        'saturn -> in`saturnYear seconds
+        'uranus -> in`uranusYear seconds
+        'neptune -> in`neptuneYear seconds
+        any -> null
+    ]
+]
