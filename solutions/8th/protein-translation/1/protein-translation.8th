@@ -1,0 +1,36 @@
+m:new
+{
+  "Methionine": ["AUG"],
+  "Phenylalanine": ["UUU", "UUC"],
+  "Leucine": ["UUA", "UUG"],
+  "Serine": ["UCU", "UCC", "UCA", "UCG"],
+  "Tyrosine": ["UAU", "UAC"],
+  "Cysteine": ["UGU", "UGC"],
+  "Tryptophan": ["UGG"],
+  "STOP": ["UAA", "UAG", "UGA"]
+}
+( swap ' m:! curry a:each! drop ) m:each drop
+constant lookup
+
+: >proteins \ s -- a
+  >r
+  a:new 0
+  repeat 
+    dup 3 + r@ s:_len n:> if 
+      r@ s:_len n:= !if drop null then 
+      break
+    else
+      dup r@ swap 3 s:slice
+      lookup swap m:_@
+      null? if 2nip break
+      else
+        dup "STOP" = if 2drop break
+        else
+          _swap a:push swap
+          3 +
+        then
+      then
+    then
+  again
+  rdrop
+;
