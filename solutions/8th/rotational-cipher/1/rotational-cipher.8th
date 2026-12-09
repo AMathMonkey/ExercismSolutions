@@ -1,0 +1,12 @@
+: rotate \ s n -- s
+  >r
+  (
+    dup 'A 'Z between swap
+    dup 'a 'z between rot
+    2dup or if
+      if 'A else 'a then nip
+      tuck n:- r@ n:+ 26 mod +
+    else 2drop then
+  ) s:map 
+  rdrop
+;
