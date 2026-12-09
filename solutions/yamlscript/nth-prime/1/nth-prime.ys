@@ -1,0 +1,10 @@
+!YS-v0
+
+defn- is-prime?(number):
+  every?: \((number % _):pos?) range(2, number:sqrt:I.++)
+
+defn prime(number):
+  loop n 2, p 1:
+    if n:is-prime?:
+      then: p.eq(number).if(n, recur(n.++, p.++))
+      else: recur(n.++, p)
