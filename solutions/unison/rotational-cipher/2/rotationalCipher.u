@@ -1,0 +1,15 @@
+rotationalCipher.rotateChar_ : Char -> Nat -> Char -> Char
+rotationalCipher.rotateChar_ c shiftKey base =
+  baseNat = toNat base
+  (mod ((toNat c) - baseNat + shiftKey) 26) + baseNat
+    |> fromNat 
+    |> getOrElse ??
+
+rotationalCipher.rotate : Text -> Nat -> Text
+rotationalCipher.rotate text shiftKey =
+  text |> map (c ->
+    if isUpper c then
+      rotateChar_ c shiftKey ?A
+    else if isLower c then
+      rotateChar_ c shiftKey ?a
+    else c)  
