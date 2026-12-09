@@ -1,0 +1,10 @@
+!YS-v0
+
+defn find(array value):
+  loop left 0, right array.#.--:
+    middle =: left + (right - left).quot(2)
+    cond:
+      left > right: die('value not in array')
+      array.$middle == value: middle
+      array.$middle < value: recur(middle.++, right)
+      else: recur(left, middle.--)
