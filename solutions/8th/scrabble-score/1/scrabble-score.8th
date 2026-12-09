@@ -1,0 +1,14 @@
+: score \ s -- n
+  m:new
+  "AEIOULNRST" ( "" swap s:+ 1 m:! ) s:each!
+  "DG" ( "" swap s:+ 2 m:! ) s:each!
+  "BCMP" ( "" swap s:+ 3 m:! ) s:each!
+  "FHVWY" ( "" swap s:+ 4 m:! ) s:each!
+  "K" 5 m:!
+  "JX" ( "" swap s:+ 8 m:! ) s:each!
+  "QZ" ( "" swap s:+ 10 m:! ) s:each!
+  swap
+  0 >r
+  s:uc ( "" swap s:+ m:@ r> n:+ >r ) s:each!
+  drop r>
+;
