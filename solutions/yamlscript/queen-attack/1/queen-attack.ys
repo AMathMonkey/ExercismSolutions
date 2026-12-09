@@ -1,0 +1,14 @@
+!YS-v0
+
+defn create(queen):
+  +{{row "row" col "column"} "position"} =: queen
+  when row < 0: die('row not positive')
+  when row > 7: die('row not on board')
+  when col < 0: die('column not positive')
+  when col > 7: die('column not on board')
+  =>: 0
+
+defn can-attack(white-queen black-queen):
+  +{{w-row "row" w-col "column"} "position"} =: white-queen
+  +{{b-row "row" b-col "column"} "position"} =: black-queen
+  (w-row == b-row) ||: (w-col == b-col) || (w-row.sub(b-row):abs == w-col.sub(b-col):abs)
