@@ -1,0 +1,12 @@
+collatzConjecture.steps : Nat -> Optional Nat
+collatzConjecture.steps n =
+  Some n |> filter (flip (>) 0) |> map doSteps
+
+doSteps n = doSteps' n 0
+
+doSteps' : Nat -> Nat -> Nat
+doSteps' = cases
+  1, acc -> acc
+  n, acc
+    | isEven n -> doSteps' (n / 2) (increment acc)
+    | otherwise -> doSteps' (3 * n + 1) (increment acc)
