@@ -1,0 +1,3 @@
+: +gigasecond \ s -- s
+  d:>msec 10 12 ^ + d:msec>
+;
