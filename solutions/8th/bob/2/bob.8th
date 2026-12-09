@@ -1,0 +1,15 @@
+: matches? \ s r -- s T
+  s:search null? nip not
+;
+
+: bob \ s -- s
+  s:trim
+  s:len !if drop "Fine. Be that way!" ;then
+  /\?$/ matches? swap
+  /[A-Z]/ matches? swap /[a-z]/ matches? not nip and
+  2dup and if 2drop "Calm down, I know what I'm doing!" ;then
+  _dup or if
+    if "Sure." else "Whoa, chill out!" then
+  ;then
+  drop "Whatever."
+;

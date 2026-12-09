@@ -1,0 +1,4 @@
+: darts-score \ n n -- n
+n:sqr swap n:sqr + sqrt
+[ ( dup 10 > ) , ( 0 ) , ( dup 5 > ) , ( 1 ) , ( dup 1 > ) , ( 5 ) , ( true ) , ( 10 ) ] when
+nip ;

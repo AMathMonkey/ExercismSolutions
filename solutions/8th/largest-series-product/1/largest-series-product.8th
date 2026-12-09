@@ -1,0 +1,9 @@
+: largest-product \ s n -- n
+  dup 0 < if 2drop null ;then \ reject negative span
+  over _dup s:_len n:1+ < !if 2drop null ;then \ reject span > string length
+  swap
+  /\D/ s:search null? nip !if 2drop null ;then \ reject non-digit chars
+  "" s:/ ( ' >n a:map ' n:* 1 a:reduce ) rot 1 a:map+ \ generate array of series products
+  null? if drop 1 ;then \ map+ returns null if empty span, return 1
+  a:pop ' n:max swap a:reduce \ return max product in array
+;

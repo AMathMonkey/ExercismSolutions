@@ -1,0 +1,7 @@
+needs regex/match
+
+: word-count \ s -- m
+  s:lc /(?:\w'?)*\w+/ r:matchall[]
+  m:new swap
+  ( ( 0 ?: n:1+ ) m:op! ) a:each! drop
+;

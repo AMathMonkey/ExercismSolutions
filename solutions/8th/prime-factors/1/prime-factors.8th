@@ -1,0 +1,15 @@
+: factors \ n -- a
+  >r a:new
+  repeat
+    r@ 1 = if ;then
+    2 
+    repeat
+      r@ over n:mod !if
+        dup ( swap n:/ ) rop!
+        a:push break
+      else
+        n:1+
+      then
+    again
+  again
+;

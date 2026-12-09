@@ -1,0 +1,6 @@
+: acronym \ s -- s
+  /\s|-/ s:/ 
+  ( /(?i)[a-z]/ r:match if 0 r:_@ else drop null then ) a:map
+  ( null? nip not ) a:filter
+  "" a:join s:uc
+;

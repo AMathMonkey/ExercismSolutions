@@ -1,0 +1,17 @@
+: primes \ n -- a
+  0 swap ( drop false ) -rot a:generate 
+  a:len >r
+  (
+    tuck a:@ _swap .s !if
+      repeat
+        I n:+
+        dup r@ n:< if
+          tuck true a:! swap
+        else drop break then
+      again
+    else drop then
+  ) r@ n:1- 2 swap loop
+  r! a:new
+  ( r@ swap a:_@ !if I a:push then ) 2 r@ a:_len n:1- loop
+  rdrop
+;

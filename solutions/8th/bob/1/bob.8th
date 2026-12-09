@@ -1,0 +1,11 @@
+: bob \ s -- s
+  s:trim
+  s:len !if drop "Fine. Be that way!" ;then
+  /\?$/ s:search null? nip not swap
+  /[A-Z]/ s:search null? nip not swap /[a-z]/ s:search null? 2nip and
+  2dup and if 2drop "Calm down, I know what I'm doing!" ;then
+  _dup or if
+    if "Sure." else "Whoa, chill out!" then
+  ;then
+  drop "Whatever."
+;

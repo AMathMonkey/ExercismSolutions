@@ -1,0 +1,5 @@
+: armstrong? \ n -- T
+  dup >s dup s:len 0 rot 
+  ( 48 - 2 pick n:^ + ) s:each! 
+  2nip n:=
+;

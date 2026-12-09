@@ -1,0 +1,3 @@
+: reverse \ s -- s
+  "" swap ( "" swap s:+ swap s:+ ) s:each!
+;

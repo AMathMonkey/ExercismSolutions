@@ -1,0 +1,7 @@
+: square-root \ n -- n
+  >r 1
+  repeat
+    dup dup n:* r@ n:= if rdrop ;then
+    n:1+
+  again
+;

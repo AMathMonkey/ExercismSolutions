@@ -1,0 +1,9 @@
+: transform \ m -- m
+  m:new >r
+  (
+    swap >n swap
+    ( s:lc over r> -rot m:! >r ) a:each! 
+    2drop
+  ) m:each
+  drop r>
+;

@@ -1,0 +1,7 @@
+: raindrops \ ( n -- s )
+  ""
+  over 3 mod !if "Pling" + then
+  over 5 mod !if "Plang" + then
+  over 7 mod !if "Plong" + then
+  s:len 0 = if drop >s else nip then  
+;

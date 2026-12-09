@@ -1,0 +1,7 @@
+: raindrops \ ( n -- s )
+  "" swap
+  dup 3 mod !if swap "Pling" + swap then
+  dup 5 mod !if swap "Plang" + swap then
+  dup 7 mod !if swap "Plong" + swap then
+  swap s:len 0 = if drop >s else nip then  
+;
