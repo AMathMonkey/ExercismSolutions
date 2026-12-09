@@ -1,0 +1,12 @@
+keep: function [values :block fn :literal][
+    res: []
+    if empty? values -> return res ; This is necessary, but why?
+    loop values 'v -> if call fn @[v] -> 'res ++ @[v]
+    res
+] 
+
+discard: function [values :block fn1 :literal][
+    ; infinite recursion if arg is named fn, weird dynamic scoping issue
+    inverted: $[v][not? call fn1 @[v]]
+    keep values 'inverted
+]
