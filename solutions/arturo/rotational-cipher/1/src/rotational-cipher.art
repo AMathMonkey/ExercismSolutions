@@ -1,0 +1,12 @@
+shiftOne: function [c :char shiftKey :integer] [
+    base: to :integer when [
+        -> lower? c -> 'a'
+        -> upper? c -> 'A'
+        true -> return c
+    ]
+    to :char ((((to :integer c) - base) + shiftKey) % 26) + base 
+]
+
+rotateText: function [text shiftKey] [
+    join map text => [shiftOne & shiftKey]
+]
