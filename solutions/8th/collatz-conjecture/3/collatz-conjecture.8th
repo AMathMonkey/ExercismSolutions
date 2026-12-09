@@ -1,0 +1,9 @@
+: collatz \ n -- n
+  dup 1 < if drop null ;then
+  0 swap
+  repeat
+    dup 1 = if drop ;then
+    swap n:1+ swap
+    dup n:odd? if 3 * 1+ else 2 / then
+  again
+;
