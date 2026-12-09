@@ -1,0 +1,10 @@
+: flatten \ a -- a
+  a:new swap 
+  ( 
+    [ 
+      ' array?, ( flatten a:+ ), 
+      ( null? not ), ' a:push,
+      ' drop
+    ] when
+  ) a:each! drop
+;
