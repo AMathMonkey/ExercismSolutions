@@ -1,0 +1,8 @@
+: leap-year? \ n -- true|false
+dup 4 mod 0 = 
+if 
+  dup 100 mod 0 = not over 400 mod 0 = or 
+else 
+  false 
+then
+nip ;
