@@ -1,0 +1,9 @@
+!YS-v0
+
+defn square-root(radicand):
+  loop left 1, right radicand:
+    middle =: left + (right - left).quot(2)
+    case compare(middle:sqr, radicand):
+      0: middle
+      1: recur(left, middle.--)
+      -1: recur(middle.++, right)
