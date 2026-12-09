@@ -1,0 +1,9 @@
+!YS-v0
+
+defn score(x y):
+  dist =: math/hypot(x y)
+  cond:
+    dist > 10: 0
+    dist > 5: 1
+    dist > 1: 5
+    else: 10
