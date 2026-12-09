@@ -1,0 +1,7 @@
+!YS-v0
+
+defn color-code(color):
+  colors().keep-indexed(\((%2 == color).when(%1)) _).0
+
+defn colors():
+  qw(black brown red orange yellow green blue violet grey white)
