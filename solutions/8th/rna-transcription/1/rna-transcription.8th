@@ -1,0 +1,10 @@
+m:new
+'G 'C m:!
+'C 'G m:!
+'T 'A m:!
+'A 'U m:!
+var, mappings
+
+: >rna \ s -- s
+  mappings @ ' caseof curry s:map
+;
