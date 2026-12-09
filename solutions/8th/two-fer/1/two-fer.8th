@@ -1,0 +1,3 @@
+: two-fer \ ? -- s
+  [' null?, ( drop "you" ), ( dup "" s:= ), ( drop "you" )] when
+  "One for " swap s:+ ", one for me." s:+ ;
