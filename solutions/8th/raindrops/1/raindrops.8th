@@ -1,0 +1,11 @@
+: divisible-by? \ ( n n -- T )
+  n:mod 0 =
+;
+
+: raindrops \ ( n -- s )
+  "" swap
+  dup 3 divisible-by? if swap "Pling" + swap then
+  dup 5 divisible-by? if swap "Plang" + swap then
+  dup 7 divisible-by? if swap "Plong" + swap then
+  swap s:len 0 = if drop >s else nip then  
+;
