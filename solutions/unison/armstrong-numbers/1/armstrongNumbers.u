@@ -1,0 +1,12 @@
+armstrongNumbers.isArmstrongNumber : Nat -> Boolean
+armstrongNumbers.isArmstrongNumber number =
+  d = digits number
+  len = size d
+  (d |> map (flip pow len) |> sum) == number
+
+digits n = doDigits n []
+
+doDigits : Nat -> [Nat] -> [Nat]
+doDigits = cases
+  0, acc -> acc
+  n, acc -> doDigits (n / 10) (n % 10 +: acc)
