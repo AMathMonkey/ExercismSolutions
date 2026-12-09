@@ -1,0 +1,6 @@
+: isogram? \ s -- T
+  a:new swap
+  s:lc
+  ( dup dup 'a < swap 'z > or if drop else a:push then ) s:each!
+  dup ' n:cmp a:sort ' n:= a:uniq _len swap a:_len n:=
+;
