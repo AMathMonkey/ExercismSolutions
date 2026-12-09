@@ -1,0 +1,21 @@
+modifier: function [score][  
+    floor fdiv (score - 10) 2
+]  
+
+ability: function [][ 
+    rolls: map 1..4 null -> random 1 6
+    (sum rolls) - min rolls
+]
+
+makeCharacter: function [][ 
+    constitution: ability
+    #[
+        strength: ability
+        dexterity: ability
+        constitution: constitution
+        intelligence: ability
+        wisdom: ability
+        charisma: ability
+        hitpoints: modifier constitution
+    ]
+]

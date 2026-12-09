@@ -1,0 +1,15 @@
+valid?: function [x y z][
+    [positive? x] ∧ [positive? y] ∧ [positive? z] ∧ [(x + y) >= z] ∧ [(x + z) >= y] ∧ [(y + z) >= x]
+]
+
+equilateral?: function [x y z][
+    [valid? x y z] ∧ [x = y] ∧ [y = z]
+]
+
+isosceles?: function [x y z][
+    [valid? x y z] ∧ [x = y] ∨ [y = z] ∨ [x = z]
+]
+
+scalene?: function [x y z][
+    [valid? x y z] ∧ [x <> y] ∧ [y <> z] ∧ [x <> z]
+]

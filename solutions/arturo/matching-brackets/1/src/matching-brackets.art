@@ -1,0 +1,16 @@
+mappings: #["}": "{" "]": "[" ")": "("]
+
+paired?: function [str][
+    stack: []
+    if empty? str -> return true
+    loop split str 'c [
+        when [
+            contains? "{([" c -> 'stack ++ @[c]
+            key? mappings c [
+                if or? [empty? stack] [mappings\[c] <> pop 'stack] -> return false
+            ]
+        ]
+    ]
+    empty? stack
+]
+

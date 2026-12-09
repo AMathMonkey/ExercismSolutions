@@ -1,0 +1,16 @@
+score: function [x y] [
+    dist: hypot x y
+    if dist > 10 -> return 0
+    if dist > 5 -> return 1
+    if dist > 1 -> return 5
+    return 10
+]
+
+;; Works fine in the Arturo playground but fails with obscure error here?  
+; score: function [x y] [
+;     case @[hypot x y]
+;         when? [> 10] -> return 0
+;         when? [> 5] -> return 1
+;         when? [> 1] -> return 5
+;         else -> return 10
+; ]

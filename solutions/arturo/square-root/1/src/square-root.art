@@ -1,0 +1,5 @@
+squareRoot: function [n] [
+    cand: 1
+    while [n <> cand * cand] ['cand + 1]
+    cand
+]

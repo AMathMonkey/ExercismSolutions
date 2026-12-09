@@ -1,0 +1,13 @@
+toInteger: $ => [to :integer &]
+
+row: function [matrix position] [
+    split.lines matrix 
+    | get (position - 1) 
+    | split.words 
+    | map => toInteger
+]
+
+column: function [matrix position] [
+    split.lines matrix
+    | map => [split.words & | get (position - 1) | toInteger]
+]

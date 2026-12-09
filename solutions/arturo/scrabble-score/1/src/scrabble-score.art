@@ -1,0 +1,12 @@
+mappings: #[]
+loop "AEIOULNRST" 'c [mappings\[c]: 1]
+loop "DG" 'c [mappings\[c]: 2]
+loop "BCMP" 'c [mappings\[c]: 3]
+loop "FHVWY" 'c [mappings\[c]: 4]
+mappings\['K']: 5
+loop "JX" 'c [mappings\[c]: 8]
+loop "QZ" 'c [mappings\[c]: 10]
+
+score: function [word] [
+    sum map upper word => [get mappings &]
+]

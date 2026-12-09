@@ -1,0 +1,8 @@
+square: function [number] [
+    unless between? number 1 64 -> return null
+    2 ^ (number - 1)
+]
+
+total: function [] [
+    sum map 1..64 => square
+]

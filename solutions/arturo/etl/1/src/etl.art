@@ -1,0 +1,10 @@
+transform: function [old] [
+    res: #[]
+    loop old [scoreStr letters] [
+        score: to :integer scoreStr
+        loop letters 'letter [
+            res\[lower letter]: score
+        ]
+    ]
+    res
+]

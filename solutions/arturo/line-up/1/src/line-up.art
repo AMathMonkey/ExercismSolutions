@@ -1,0 +1,14 @@
+suffix: function [n] [
+    mod10: n % 10
+    when [
+        between? n % 100 11 13 -> "th"
+        mod10 = 1 -> "st"
+        mod10 = 2 -> "nd"
+        mod10 = 3 -> "rd"
+        true -> "th"
+    ]
+]
+
+formatMessage: function [name number] [
+    ~"|name|, you are the |number||suffix number| customer we serve today. Thank you!"
+]

@@ -1,0 +1,6 @@
+transform: function [old] [
+    to :dictionary flatten map old [scoreStr letters] [
+        score: to :integer scoreStr
+        map letters 'letter -> @[lower letter score]
+    ]
+]

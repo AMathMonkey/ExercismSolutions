@@ -1,0 +1,18 @@
+studentToIndex: function [student :literal] [
+    (to :integer first to :string student) - to :integer 'A'
+]
+
+plantToSymbol: function [plant :char] [
+    case plant [
+        'C' -> 'clover
+        'R' -> 'radishes
+        'V' -> 'violets
+        'G' -> 'grass
+    ]
+]
+
+plants: function [diagram student] [
+    rows: split.lines diagram
+    i: 2 * studentToIndex student
+    map rows => [slice & i (i + 1) | map => plantToSymbol] | flatten.once
+]

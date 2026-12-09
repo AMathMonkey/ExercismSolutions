@@ -1,0 +1,4 @@
+twoFer: function [name][
+    name: (name = "")? -> "you" -> name
+    ~"One for |name|, one for me."
+]

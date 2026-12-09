@@ -1,0 +1,18 @@
+largestProduct: function [str span] [
+    unless and? span =< size str not? negative? span -> return null
+    if empty? str [return switch positive? span -> 0 -> 1]
+    invalid: true
+    ; "try?" is not available in this version of Arturo?
+    try [
+        digitz: digits to :integer str
+        invalid: false
+    ]
+    if invalid -> return null
+    if digitz = [0] -> return 0
+    res: 0
+    loop 0..((size digitz) - span) 'i [
+        prod: product slice digitz i (i + span - 1)
+        if prod > res -> res: prod
+    ]
+    res
+]

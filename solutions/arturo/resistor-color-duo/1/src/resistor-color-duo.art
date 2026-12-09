@@ -1,0 +1,5 @@
+lookup: ["black" "brown" "red" "orange" "yellow" "green" "blue" "violet" "grey" "white"]
+
+resistorValue: function [colors][
+    (10 * index lookup colors\0) + index lookup colors\1
+]

@@ -1,0 +1,13 @@
+keep: function [values :block fn :literal][
+    res: []
+    if empty? values -> return res
+    loop values 'v -> if call fn @[v] -> 'res ++ @[v]
+    res
+] 
+
+discard: function [values :block fn :literal][
+    res: []
+    if empty? values -> return res
+    loop values 'v -> unless call fn @[v] -> 'res ++ @[v]
+    res
+]

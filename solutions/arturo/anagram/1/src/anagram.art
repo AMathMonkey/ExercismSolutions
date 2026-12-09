@@ -1,0 +1,8 @@
+findAnagrams: function[subject candidates][
+    lower 'subject
+    normalized: join sort split subject
+    select candidates 'c [
+        cLower: lower c
+        and? cLower <> subject normalized = join sort split cLower
+    ]
+]

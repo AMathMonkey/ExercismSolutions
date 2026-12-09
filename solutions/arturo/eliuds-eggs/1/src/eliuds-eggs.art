@@ -1,0 +1,9 @@
+eggCount: function [encodedNumber] [
+    encodedNumber: new encodedNumber
+    result: 0
+    while [encodedNumber > 0] [
+        'result + and encodedNumber 1
+        shr 'encodedNumber 1
+    ]
+    result
+]
