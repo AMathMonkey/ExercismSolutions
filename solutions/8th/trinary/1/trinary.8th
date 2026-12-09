@@ -1,0 +1,9 @@
+: trinary> \ s -- n
+  s:rev 0 swap 
+  ( 
+    '0 - dup 
+    0 2 between if 
+    3 rot n:^ * + else
+    3drop 0 break then 
+  ) s:each
+;
