@@ -1,0 +1,8 @@
+: lookup \ s -- n
+  ["black", "brown", "red", "orange", "yellow", "green", "blue", "violet", "grey", "white"]
+  swap ' s:= a:indexof nip
+;
+
+: value \ a -- n
+  0 a:@ lookup 10 * swap 1 a:_@ lookup n:+
+;
