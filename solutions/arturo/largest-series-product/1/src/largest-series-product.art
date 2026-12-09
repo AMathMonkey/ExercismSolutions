@@ -1,0 +1,22 @@
+largestProduct: function [str span] [
+    unless and? (not? negative? span) (span =< size str) -> return null
+    invalid: true
+    ; "try?" is not available in this version of Arturo?
+    try [
+        ; Compilation times out if I try to use `digits` as a variable name? What?
+        ; I know it's the name of a standard library function, 
+        ; but overwriting it breaks the compiler completely, which is unreasonable.
+        digitz: map (split.every: 1 str) => [to :integer &]
+        invalid: false
+    ]
+    if invalid -> return null
+    res: 0
+    loop 0..((size digitz) - span) 'i [
+        ; `fold.seed: 1 [] => mul` returns an empty block instead of 1? What?
+        ; `fold [1] => mul` returns 0 instead of 1? What?
+        ; So I have to prepend 1 and also use a seed of 1 to work around incorrect behaviour.
+        prod: fold.seed: 1 (prepend slice digitz i (i + span - 1) 1) => mul
+        if prod > res -> res: prod
+    ]
+    res
+]
