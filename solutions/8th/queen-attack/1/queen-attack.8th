@@ -1,0 +1,11 @@
+needs python/any
+
+: create \ n n -- x
+  2 a:close dup ( 0 7 between ) a:all !if drop null then
+;
+
+: can-attack? \ x x -- T
+  ( over 0 a:_@ ) 2 times n:= if 2drop true ;then
+  ( over 1 a:_@ ) 2 times n:= if 2drop true ;then
+  ( over 0 a:_@ ) 2 times n:- abs -rot ( 1 a:_@ swap ) 2 times n:- abs n:=
+;
