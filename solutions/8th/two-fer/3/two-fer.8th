@@ -1,0 +1,3 @@
+: two-fer \ ? -- s
+  "" ?: s:len 0 n:= if drop "you" then
+  "One for " s:<+ ", one for me." s:+ ;
