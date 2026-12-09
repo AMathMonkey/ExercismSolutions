@@ -1,0 +1,5 @@
+needs combinators/bi
+
+: leap-year? \ n -- true|false
+  ( 4 mod not ) ( ( 100 mod ) ( 400 mod not ) bi or ) bi and
+;
