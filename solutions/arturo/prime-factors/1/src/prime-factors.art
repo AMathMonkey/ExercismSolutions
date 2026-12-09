@@ -1,0 +1,14 @@
+primeFactors: function [n] [
+    result: []
+    while -> n > 1 [
+        loop 2..n 'i [
+            [newN rem]: divmod n i
+            if zero? rem [
+                n: newN
+                'result ++ i
+                break
+            ] 
+        ]
+    ]
+    result
+]
