@@ -1,0 +1,7 @@
+needs regex/match
+
+: acronym \ s -- s
+  /\s|-/ s:/ 
+  ( /(?i)[a-z]/ match[] [] ?: a:+ ) a:new reduce
+  "" a:join s:uc
+;
