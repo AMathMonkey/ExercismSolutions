@@ -1,0 +1,7 @@
+!YS-v0
+
+defn egg-count(number):
+  loop n number acc 0:
+    if n:zero?:
+      =>: acc 
+      recur: n.bit-shift-right(1) (acc + n.bit-and(1))
