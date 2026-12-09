@@ -1,0 +1,5 @@
+(defmodule reverse
+    (export (string 1)))
+
+(defun string (s)
+  (lists:foldl (lambda (c acc) (cons c acc)) "" s))
