@@ -1,0 +1,14 @@
+m:new
+[["AEIOULNRST",1],["DG",2],["BCMP",3],["FHVWY",4],["K",5],["JX",8],["QZ",10]]
+( 
+  a:open >r 
+  ( "" swap s:+ r@ m:! ) s:each! rdrop 
+) a:each! drop
+var, VALUES
+
+: score \ s -- n
+  VALUES @ swap
+  0 >r
+  s:uc ( "" swap s:+ m:@ r> n:+ >r ) s:each!
+  drop r>
+;
