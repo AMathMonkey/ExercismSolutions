@@ -1,0 +1,11 @@
+: square-of-sum \ n -- n
+dup n:1+ * 2 / sqr
+;
+
+: sum-of-squares \ n -- n
+dup dup 2 * 1+ swap n:1+ * * 6 /
+;
+
+: difference-of-squares \ n -- n
+dup square-of-sum swap sum-of-squares n:- 
+;
