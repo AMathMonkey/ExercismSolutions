@@ -1,0 +1,5 @@
+: armstrong? \ n -- T
+  dup >s s:len 0 swap rot
+  ( '0 - over n:^ rot n:+ swap ) s:each!
+  drop n:=
+;
