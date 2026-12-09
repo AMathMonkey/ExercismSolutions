@@ -1,0 +1,5 @@
+: isogram? \ s -- T
+  s:lc null s:/ 
+  ( s:lc? nip ) a:filter
+  dup ' s:cmp a:sort ' s:= a:uniq _len swap a:_len n:=
+;
