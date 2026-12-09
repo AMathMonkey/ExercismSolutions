@@ -1,0 +1,8 @@
+!YS-v0
+
+defn- is-prime?(number):
+  number > 1 &&:
+    not-any?: \((number % _):zero?) range(2, number:sqrt:I.++)
+
+defn prime(number):
+  nth _ number.--: filter(is-prime?, range())
