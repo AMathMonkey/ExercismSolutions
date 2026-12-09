@@ -1,0 +1,39 @@
+# | Register | Usage     | Type    | Description                                       |
+# | -------- | --------- | ------- | ------------------------------------------------- |
+# | `$a0`    | input     | address | number                                            |
+# | `$v0`    | output    | boolean | is armstrong number (`0` = `false`, `1` = `true`) |
+# | `$t0-9`  | temporary | any     | used for temporary storage                        |
+
+.globl is_armstrong_number
+
+is_armstrong_number:
+        li $t5, 0                           # use $t5 to hold the sum of the powers of digits
+        beqz $a0, result                    # zero is armstrong, skip to end
+        li $t6, 10                          # store 10 in $t6 for a div done later
+        move $t0, $a0                       # $t0 holds a mutable copy of the input number
+        li $t1, 0                           # $t1 will hold the length of the number
+length_loop:
+        blez $t0, compute_loop_init         # if input number copy is 0, length is computed
+        add $t1, $t1, 1                     # add 1 to length
+        div $t0, $t0, 10                    # divide number by 10, removing one digit
+        j length_loop
+compute_loop_init:
+        move $t0, $a0                       # reset $t0 to the input number again
+compute_loop:
+        div $t0, $t6                        # divide $t0 by 10 to shift out ones digit
+        mflo $t0                            # store result back into $t0
+        mfhi $t2                            # store remainder (current digit) into $t2
+        move $t3, $t1                       # $t3 is a mutable copy of the length to count down to 0
+        li $t4, 1                           # $t4 will hold the power of the current digit
+compute_one_digit_loop:
+        beqz $t3, add_to_sum                # if countdown hits zero, move on to next digit
+        mul $t4, $t4, $t2                   # multiply power by digit
+        sub $t3, $t3, 1                     # count down by 1
+        j compute_one_digit_loop
+add_to_sum:
+        add $t5, $t5, $t4                   # add power of current digit to sum
+        beqz $t0, result                    # finish if input number copy is now zero
+        j compute_loop                      # else move to next digit
+result:
+        seq $v0, $t5, $a0                   # set $v0 to 1 only if sum equals original number 
+        jr $ra
