@@ -1,0 +1,11 @@
+mappings: [[3 "Pling"] [5 "Plang"] [7 "Plong"]]
+
+raindrops: function[n][
+    result: ""
+    loop mappings 'm [
+        [n1 s]: m
+        if 0 = n % n1 ['result ++ s]
+    ]
+    if 0 = size result [return to :string n]
+    result
+]
