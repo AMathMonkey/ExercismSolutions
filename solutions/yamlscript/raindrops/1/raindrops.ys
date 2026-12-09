@@ -1,0 +1,8 @@
+!YS-v0
+
+defn convert(number):
+  =>: -[[3 'Pling'] [5 'Plang'] [7 'Plong']]
+      .filter(\((number % _:first):zero?))
+      .map(second)
+      .join()
+      .or?(number:str)
