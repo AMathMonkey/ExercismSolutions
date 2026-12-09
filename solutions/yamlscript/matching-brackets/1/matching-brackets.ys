@@ -1,0 +1,16 @@
+!YS-v0
+
+mappings =: +{\\{ \\}, \\( \\), \\[ \\]}
+
+defn is-paired(value):
+  res =:
+    reduce _ [] value:
+      fn(acc, c):
+        cond:
+          mappings.contains?(c): acc.conj(mappings.$c)
+          mappings:vals.some(\(_ == c)):
+            if acc.! || acc.$.ne(c):
+              then: reduced(false)
+              else: acc:pop
+          else: acc
+  res:false?:not &&: res.!

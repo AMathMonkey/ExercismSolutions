@@ -1,0 +1,9 @@
+!YS-v0
+
+defn factors(value):
+  loop v value acc []:
+    if v == 1: 
+      then: acc
+      else:
+        factor =: iterate(inc 2).filter(\((v % _):zero?)):first
+        recur: (v / factor) acc.conj(factor)

@@ -1,0 +1,12 @@
+!YS-v0
+
+defn response(hey-bob):
+  s =: hey-bob:trim
+  question =: s.str/ends-with?('?')
+  yelling =: (s =~ /[A-Z]/) && (s !~ /[a-z]/)
+  cond:
+    s.!: 'Fine. Be that way!'
+    yelling && question: 'Calm down, I know what I''m doing!'
+    yelling: 'Whoa, chill out!'
+    question: 'Sure.'
+    else: 'Whatever.'

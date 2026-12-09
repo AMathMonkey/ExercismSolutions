@@ -1,0 +1,14 @@
+!YS-v0
+
+mappings =:
+  concat(
+    'AEIOULNRST'.map(\([_ 1]))
+    'DG'.map(\([_ 2]))
+    'BCMP'.map(\([_ 3]))
+    'FHVWY'.map(\([_ 4]))
+    'K'.map(\([_ 5]))
+    'JX'.map(\([_ 8]))
+    'QZ'.map(\([_ 10]))
+  ).into({} _)
+
+defn score(word): word:uc.map(mappings):sum

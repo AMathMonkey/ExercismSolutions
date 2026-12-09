@@ -1,0 +1,14 @@
+!YS-v0
+
+defn valid(value):
+  loop even false, sum 0, digits 0, i value.#.--:
+    if i:neg?: 
+      then: (digits > 1) && (sum % 10).!
+      else:
+        c =: value.$i:str
+        cond:
+          c == ' ': recur(even sum digits i.--)
+          c =~ /[0-9]/:
+            d =: c:I * even.if(2 1)
+            recur: even.! (sum + d.gt(9).if(d.sub(9) d)) digits.++ i.--
+          else: false

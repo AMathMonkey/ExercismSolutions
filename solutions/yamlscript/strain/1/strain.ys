@@ -1,0 +1,6 @@
+!YS-v0
+
+defn keep(list predicate):
+  for elem list :when elem:predicate: elem
+
+defn discard(list predicate): keep(list predicate:complement)

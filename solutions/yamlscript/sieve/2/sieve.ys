@@ -1,0 +1,11 @@
+!YS-v0
+
+defn primes(limit):
+  init =: repeat(limit.++, true):V
+  marked =: 
+    reduce _ init range(2, limit.++):
+      fn(acc i):
+        reduce _ acc range((i * 2), limit.++, i):
+          fn(acc i):
+            update: acc i \(false)
+  range(2, limit.++): .filter(marked)

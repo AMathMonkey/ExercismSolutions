@@ -1,0 +1,9 @@
+!YS-v0
+
+mappings =: +['black' 'brown' 'red' 'orange' 'yellow' 'green' 'blue' 'violet' 'grey' 'white']
+
+defn value(colors):
+  index-of(colors.0) * 10 +: index-of(colors.1)
+
+defn index-of(color):
+  first: keep-indexed(fn([i c] when(c.eq(color) i)) mappings)
