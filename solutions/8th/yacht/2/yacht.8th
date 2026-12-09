@@ -1,0 +1,47 @@
+needs python/any
+needs combinators/bi
+
+: sum-certain-number \ a n -- n
+  >r
+  ( dup r@ n:= if n:+ else drop then ) 0 a:reduce
+  rdrop
+;
+
+: all-same? \ a -- T
+  0 a:@ ' n:= curry a:all
+;
+
+: same-arrays? \ a a -- T
+   ' n:= a:= 2nip
+;
+
+: sum \ a -- n
+  ' n:+ 0 a:reduce
+;
+
+: play_yacht \ a s -- n
+  {
+    "yacht": ( a:pop ' n:= curry a:all if 50 else 0 then ),
+    "ones": ( 1 sum-certain-number ),
+    "twos": ( 2 sum-certain-number ),
+    "threes": ( 3 sum-certain-number ),
+    "fours": ( 4 sum-certain-number ),
+    "fives": ( 5 sum-certain-number ),
+    "sixes": ( 6 sum-certain-number ),
+    "four of a kind": ( 
+      ' n:cmp a:sort dup 0 4 a:slice
+      dup all-same? if sum nip ;then
+      drop 1 4 a:slice dup all-same? if sum ;then
+      drop 0
+    ),
+    "little straight": ( ' n:cmp a:sort [1,2,3,4,5] same-arrays? if 30 else 0 then ),
+    "big straight": ( ' n:cmp a:sort [2,3,4,5,6] same-arrays? if 30 else 0 then ),
+    "full house": (
+      ' n:cmp a:sort dup ' n:= a:uniq _len 2 = !if drop 0 ;then
+      dup ( 0 3 a:slice all-same? ) ( 3 2 a:slice all-same? ) bi and
+      swap dup ( 0 2 a:slice all-same? ) ( 2 3 a:slice all-same? ) bi and
+      rot or if sum else drop 0 then
+    ),
+    "choice": ' sum
+  } caseof
+;
