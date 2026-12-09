@@ -1,0 +1,11 @@
+!YS-v0
+
+defn to-rna(dna):
+  join:
+    map _ dna:
+      fn [c]:
+        case c:
+          \\G: \\C
+          \\C: \\G
+          \\T: \\A
+          \\A: \\U
