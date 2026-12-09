@@ -1,0 +1,9 @@
+nucleotideCounts: function [strand] [
+    result: #[A: 0 C: 0 G: 0 T: 0]
+    loop (split.every: 1 strand) 'c [
+        switch key? result c
+            -> result\[c]: inc result\[c]
+            -> return null
+    ]    
+    result
+]
