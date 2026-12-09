@@ -1,0 +1,40 @@
+# | Register | Usage     | Type    | Purpose                    |
+# | -------- | --------- | ------- | -------------------------- |
+# | `$a0`    | input     | integer | given value                |
+# | `$v0`    | output    | integer | difference of squares      |
+# | `$t0-9`  | temporary | any     | used for temporary storage |
+
+.globl difference_of_squares
+
+difference_of_squares:
+        sub $sp, $sp, 8
+        sw $ra, 4($sp)
+        sw $s0, 8($sp)
+        jal square_of_sum
+        move $s0, $v0
+        jal sum_of_squares
+        sub $v0, $s0, $v0
+        lw $ra, 4($sp)
+        lw $s0, 8($sp)
+        add $sp, $sp, 8
+        jr $ra
+
+square_of_sum:
+        move $t0, $a0
+        add $t1, $a0, 1
+        mul $t0, $t0, $t1
+        div $t0, $t0, 2
+        mul $v0, $t0, $t0
+        jr $ra
+
+sum_of_squares:
+        move $t0, $a0
+        move $t1, $a0
+        add $t1, $t1, 1
+        mul $t0, $t0, $t1
+        mul $t1, $a0, 2
+        add $t1, $t1, 1
+        mul $t0, $t0, $t1
+        div $v0, $t0, 6
+        jr $ra
+        

@@ -1,0 +1,24 @@
+# | Register | Usage        | Type    | Description                   |
+# | -------- | ------------ | ------- | ----------------------------- |
+# | `$a0`    | input        | address | null-terminated input string  |
+# | `$a1`    | input/output | address | null-terminated output string |
+# | `$t0-9`  | temporary    | any     | used for temporary storage    |
+
+.globl reverse
+
+reverse:
+        move $t0, $a0
+read:
+        lb $t1, ($a0)
+        beqz $t1, loop
+        add $a0, $a0, 1
+        j read
+loop:
+        beq $t0, $a0, done
+        sub $a0, $a0, 1
+        lb $t1, ($a0)
+        sb $t1, ($a1)
+        add $a1, $a1, 1
+        j loop
+done:
+        jr $ra
