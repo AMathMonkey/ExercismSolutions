@@ -1,0 +1,8 @@
+nucleotideCounts: function [strand] [
+    result: #[A: 0 C: 0 G: 0 T: 0]
+    loop (split.every: 1 strand) 'c [
+        unless contains? keys result c [return null]
+        result\[c]: result\[c] + 1
+    ]    
+    result
+]
