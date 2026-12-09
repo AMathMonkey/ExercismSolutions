@@ -1,0 +1,13 @@
+: collatz \ n -- n
+dup 1 < if drop null ;then
+0 swap
+repeat
+  dup 1 > if 
+    swap n:1+ swap
+    dup 2 mod if 3 * 1+ else 2 / then
+  else
+    break 
+  then 
+again
+drop
+;
