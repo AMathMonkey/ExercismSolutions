@@ -1,0 +1,19 @@
+class ScrabbleScore
+  @makeMappings: (string, points) -> [c, points] for c from string
+  
+  @mappings: new Map([
+    @makeMappings('AEIOULNRST', 1)...
+    @makeMappings('DG', 2)...
+    @makeMappings('BCMP', 3)...
+    @makeMappings('FHVWY', 4)...
+    ['K', 5]
+    @makeMappings('JX', 8)...
+    @makeMappings('QZ', 10)...
+  ])
+  
+  @score: (word) ->
+    sum = 0
+    sum += @mappings.get(x) for x from word.toUpperCase()
+    sum
+
+module.exports = ScrabbleScore
