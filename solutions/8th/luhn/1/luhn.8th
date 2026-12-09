@@ -1,0 +1,15 @@
+needs regex/match
+
+: luhn \ s -- T
+  /^[0-9 ]+$/ match !if drop false ;then
+  /[0-9]/ matchall[] a:len 1 > !if drop false ;then
+  a:rev
+  0 >r
+  ( >n
+    swap n:odd? if 
+      2 * dup 9 > if 9 - then
+    then 
+    r> n:+ >r 
+  ) a:each drop
+  r> 10 mod not
+;
