@@ -1,0 +1,11 @@
+(defpackage :lucys-magnificent-mapper
+  (:use :cl)
+  (:export :make-magnificent-maybe :only-the-best))
+
+(in-package :lucys-magnificent-mapper)
+
+(defun make-magnificent-maybe (function list)
+  (mapcar function list))
+
+(defun only-the-best (function list)
+  (remove-if function (remove 1 list)))
