@@ -1,0 +1,17 @@
+!YS-v0
+
+defn- to-base10(digits base):
+  digits.reduce(\((%1 * base) + %2) 0)
+
+defn- to-baseN(n base):
+  loop n1 n res []:
+    if n1:pos?:
+      recur: n1.quot(base) res.conj(n1 % base)
+      reverse: res:not-empty.or([0])
+
+defn rebase(input-base digits output-base):
+  when input-base < 2: die("input base must be >= 2")
+  when output-base < 2: die("output base must be >= 2")
+  when not-every? \(0 <= _ <= input-base.--) digits:
+    die("all digits must satisfy 0 <= d < input base")
+  to-baseN: to-base10(digits input-base) output-base
