@@ -1,0 +1,14 @@
+!YS-v0
+
+defn- rotate-one(c key):
+  base =:
+    cond:
+      (I(\\A) <= I(c) <= I(\\Z)): I(\\A)
+      (I(\\a) <= I(c) <= I(\\z)): I(\\a)
+  if base:
+    C: c:I.add(key).sub(base).mod(26).add(base)
+    =>: c
+
+defn rotate(text shift-key):
+  apply str:
+    for c text: rotate-one(c shift-key)
