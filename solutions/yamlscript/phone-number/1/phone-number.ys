@@ -1,0 +1,27 @@
+!YS-v0
+
+code-indices =: +{0 "area" 3 "exchange"}
+invalid-digits =: +{\\0 "zero" \\1 "one"}
+
+defn- check-codes(phrase):
+  each [i s] code-indices:
+    each [d s2] invalid-digits:
+      when phrase.$i == d:
+        die("$s code cannot start with $s2")
+
+defn clean(phrase):
+  when phrase =~ /\p{L}/:
+    die("letters not permitted")
+  when phrase =~ /[\p{P}&&[^+.()-]]/: die("punctuations not permitted")
+  filtered =: filterv(\(_ =~ /\d/) phrase)
+  when filtered.# < 10: die("must not be fewer than 10 digits")
+  when filtered.# > 11: die("must not be greater than 11 digits")
+  without1 =: 
+    if filtered.# == 11:
+      then:
+        when filtered.0 != \\1: 
+          die("11 digits must start with 1")
+        rest: filtered
+      else: filtered
+  check-codes: without1
+  str: without1*
