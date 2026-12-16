@@ -1,0 +1,14 @@
+!YS-v0
+
+defn largest-product(digits span):
+  when span:neg?: die("span must not be negative")
+  when span > digits.#: die("span must be smaller than string length")
+  idigits =:
+    for c digits:
+      d =: c:I - I(\\0)
+      when-not 0 <= d <= 9: die("digits input must only contain digits")
+      =>: d
+  products =:
+    for slice partition(span 1 idigits):
+      slice.reduce(* 1)
+  if products:not-empty: products.reduce(max) 1
