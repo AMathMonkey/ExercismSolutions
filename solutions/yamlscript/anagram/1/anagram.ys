@@ -1,0 +1,9 @@
+!YS-v0
+
+defn find-anagrams(subject candidates):
+  lower =: subject:lc
+  norm =: lower:sort
+  filter _ candidates:
+    fn [cand]:
+      lowerCand =: cand:lc
+      lowerCand != lower &&: lowerCand:sort == norm
