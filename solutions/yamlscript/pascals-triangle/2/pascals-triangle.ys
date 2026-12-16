@@ -1,0 +1,10 @@
+!YS-v0
+
+defn rows(n):
+  if n:zero?:
+    =>: +[] 
+    loop res [[1]]:
+      if res:count == n:
+        =>: res
+        let prev res:last:
+          recur: res.conj(mapv(+, [0].concat(prev), prev.conj(0)))
