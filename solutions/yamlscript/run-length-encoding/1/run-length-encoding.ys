@@ -1,0 +1,26 @@
+!YS-v0
+
+defn- split-while(coll fun):
+  taken =: coll.take-while(fun)
+  =>: +[taken, coll.drop(taken.#)]
+
+defn encode(string):
+  loop acc "" s string:
+    if s:empty?: 
+      =>: acc
+      else:
+        chunk rst =: s.split-while(\(_ == s.0))
+        recur: (acc + (chunk.# == 1).if(s.0 str(chunk.# s.0))) rst
+
+defn decode(string):
+  loop acc "" s string:
+    if s:empty?:
+      =>: acc
+      else:
+        n c rst =: (s =~ /(\d*)(\D)(.*)/):rest
+        recur: (acc + c:repeat.take(n:empty?.if(1 n:I)):join) rst
+
+# This is not part of the exercise spec and should be removed.
+# It's supposed to be defined in the tests, not our solutions.
+defn consistency(string):
+  string:encode:decode
