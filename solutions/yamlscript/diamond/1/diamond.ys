@@ -1,0 +1,14 @@
+!YS-v0
+
+defn- reflect(coll):
+  concat(coll:reverse coll:rest)
+
+defn rows(letter):
+  length =: (letter:C:I - I(\\A)).++
+  half-res =:
+    for curr (\\A .. letter:C):
+      i =: curr:I - I(\\A)
+      row =: repeat(\\space).take(length):vec.assoc(i curr)
+      row:reflect:join +: "\n"
+  join: half-res:reverse:reflect
+  
