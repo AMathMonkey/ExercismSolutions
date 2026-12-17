@@ -1,0 +1,17 @@
+!YS-v0
+
+defn- flip(c):
+  i =: c:C:I
+  C: (I(\\z) - i) + I(\\a)
+
+defn- flip-letters(phrase):
+  phrase.filter(\(_ =~ /[a-z0-9]/))
+  .map(\((_ =~ /[a-z]/).if(_:flip _)))
+
+defn encode(phrase):
+  phrase:lc:flip-letters
+  .partition-all(5 _)
+  .map(join):joins
+
+defn decode(phrase):
+  phrase:flip-letters:join
