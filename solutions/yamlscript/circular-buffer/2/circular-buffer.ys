@@ -1,0 +1,63 @@
+!YS-v0
+
+defn- queue(capacity):
+  clear: +{ :capacity capacity :buffer nil:repeat.take(capacity):vec }
+
+defn- read(queue):
+  if queue.length == 0:
+    =>: :fail
+    else:   
+      +[queue.buffer.nth(queue.read), 
+        queue
+          .assoc(:length queue.length:dec)
+          .assoc(:read (queue.read:inc % queue.capacity))]
+
+defn- overwrite(queue, item):
+  full? =: queue.length == queue.capacity
+  queue:
+    .(\(if-not full? _.assoc(:length queue.length:inc) _))
+    .assoc(:write, (queue.write:inc % queue.capacity))
+    .(\(if full? _.assoc(:read, (queue.read:inc % queue.capacity)) _))
+    .assoc(:buffer, queue.buffer.assoc(queue.write, item))
+
+defn- write(queue, item):
+  if queue.capacity == queue.length:
+    =>: :fail
+    queue:
+      .assoc(:length queue.length:inc)
+      .assoc(:write, (queue.write:inc % queue.capacity))
+      .assoc(:buffer queue.buffer.assoc(queue.write, item))
+
+defn- clear(queue):
+  queue:
+    .assoc(:length, 0)
+    .assoc(:read 0)
+    .assoc(:write 0)
+
+# Everything below this point should not have to be implemented as part of the solution.
+# We are being required to write test code to work around the fact that
+# the API of the actual operations is not defined in the problem like it should be.
+# This means you can write a no-op solution that passes all the tests by returning {}.
+# Please consider fixing this!
+defn- reducer(queue op):
+  res =:
+    case op.operation:
+      "write": queue.write(op.item)
+      "overwrite": queue.overwrite(op.item)
+      "read": queue:read
+      "clear": queue:clear
+  if res == :fail:
+    if op.should_succeed: 
+      die: "Test failed. Operation that should succeed actually failed."
+      else: queue
+    else:
+      if op.expected:
+        if res.0 != op.expected:
+          die: "Test failed. $(res.0) != $(op.expected)"
+          else: res.1
+        else: res
+
+defn run(capacity operations):
+  reduce: reducer queue(capacity) operations
+  =>: +{}
+  
