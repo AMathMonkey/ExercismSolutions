@@ -1,0 +1,20 @@
+!YS-v0
+
+mappings =:
+  inverted =::
+    Methionine: [AUG] 
+    Phenylalanine: [UUU, UUC]
+    Leucine: [UUA, UUG]
+    Serine: [UCU, UCC, UCA, UCG]
+    Tyrosine: [UAU, UAC]
+    Cysteine: [UGU, UGC]
+    Tryptophan: [UGG]
+    STOP: [UAA, UAG, UGA]
+  apply merge:
+    for [amino codons] inverted:
+      codons.map(\([_ amino])).into({} _)
+
+defn proteins(strand):
+  res =: strand.partition-all(3 _).map(\(mappings _:join)).take-while(\(_ != "STOP"))
+  when res.some(nil?): die("Invalid codon")
+  =>: res
