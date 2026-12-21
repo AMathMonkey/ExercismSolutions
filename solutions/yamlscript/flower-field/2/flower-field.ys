@@ -1,0 +1,22 @@
+!YS-v0
+
+defn- count-flowers(garden i j):
+  count:
+    filter \(_ == \\*):
+      map \(garden.get-in(map(\(%1.call(%2)) _ [i j]))):
+        +[[dec dec] [dec a] [a dec] [inc a] 
+          [a inc] [inc inc] [inc dec][dec inc]]
+
+defn annotate(garden):
+  map-indexed _ garden:
+    fn [i row]: !:join
+      map-indexed _ row:
+        fn [j c]:
+          if c == \\*:
+            then: c
+            else:
+              flowers =: count-flowers(garden i j)
+              if flowers:zero?:
+                \\space
+                flowers:S.0
+            
