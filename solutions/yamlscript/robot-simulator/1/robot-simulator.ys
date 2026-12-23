@@ -1,0 +1,35 @@
+!YS-v0
+
+directions =::
+- north
+- east
+- south
+- west
+
+defn- index-of(seq item):
+  seq.keep-indexed(\((%2 == item).when(%1)) _).0
+
+defn- rotate(robot way):
+  update robot "direction":
+    fn(dir):
+      cur-dir-i =: directions.index-of(dir)
+      case way:
+        \\L: directions.nth(cur-dir-i.-- %% directions.#)
+        \\R: directions.nth(cur-dir-i.++ %% directions.#)
+
+defn- advance(robot):
+  case robot.direction:
+    "north": robot.update-in(["position" "y"] inc)
+    "east": robot.update-in(["position" "x"] inc)
+    "south": robot.update-in(["position" "y"] dec)
+    "west": robot.update-in(["position" "x"] dec)
+
+defn create(position direction):
+  +{"position" position "direction" direction}
+
+defn move(position direction instructions):
+  reduce _ create(position direction) instructions:
+    fn(robot inst):
+      case inst:
+        (\\L \\R): robot.rotate(inst)
+        \\A: robot:advance
