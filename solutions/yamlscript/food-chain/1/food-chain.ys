@@ -1,0 +1,31 @@
+!YS-v0
+
+animals alt-animals phrases =:
+  temp-map =::
+    fly: I don't know why she swallowed the fly. Perhaps she'll die.
+    spider: It wriggled and jiggled and tickled inside her.
+    bird: How absurd to swallow a bird!
+    cat: Imagine that, to swallow a cat!
+    dog: What a hog, to swallow a dog!
+    goat: Just opened her throat and swallowed a goat!
+    cow: I don't know how she swallowed a cow!
+    horse: She's dead, of course!
+
+  animals =: temp-map:keys:V
+  alt-animals =: animals.replace({"spider" "spider that wriggled and jiggled and tickled inside her"} _)
+  phrases =: temp-map:vals:V
+  vector: animals alt-animals phrases
+
+defn- verse(n):
+  animal phrase =: +[animals phrases].map(\(_.nth(n.--)))
+  first-line =: "I know an old lady who swallowed a $animal."
+  chain =: 
+    when n != animals.#:
+      rev alt-rev =: +[animals alt-animals].map(\(_.take(n):reverse)) 
+      map _ rev alt-rev:rest: 
+        fn(big small): "She swallowed the $big to catch the $small."
+  concat: +[first-line phrase] chain ((n > 1) && chain.?).when(phrases.take(1))
+  
+defn recite(start-verse end-verse):
+  (start-verse .. end-verse).map(verse).interpose(""):flatten
+  
