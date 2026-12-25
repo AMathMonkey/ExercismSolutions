@@ -1,0 +1,14 @@
+keep: function [values :block fn :literal][
+    res: []
+    loop values 'v [
+        if call fn @[v] -> 'res ++ @[v]
+    ]
+    res
+]
+
+discard: function [values :block fn :literal][
+    inverted: $.import:[fn] 'x [
+        not? call fn @[x]
+    ]
+    keep values 'inverted
+]
