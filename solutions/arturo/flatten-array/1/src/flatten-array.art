@@ -1,0 +1,10 @@
+flattenCollection: function [collection][
+    res: []
+    loop collection 'elem [
+        when [
+            block? elem -> 'res ++ flattenCollection elem
+            not? null? elem -> 'res ++ elem
+        ]
+    ]
+    res
+]
