@@ -1,0 +1,12 @@
+nextRow: function [row][
+    couple [0] ++ row row ++ 0
+    | map => sum
+]
+
+rows: function [n][
+    if n < 1 -> return []
+    res: [[1]]
+    while -> n > size res
+        -> 'res ++ @[nextRow last res]
+    res
+]
