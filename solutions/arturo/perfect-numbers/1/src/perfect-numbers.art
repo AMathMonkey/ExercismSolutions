@@ -1,0 +1,8 @@
+classify: function[n][
+    if n < 1 -> return null
+    case compare n (n | factors | chop | sum) [
+        0 'perfect
+        1 'deficient
+        neg 1 'abundant
+    ]
+]
