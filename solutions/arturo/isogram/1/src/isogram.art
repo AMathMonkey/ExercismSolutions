@@ -1,0 +1,4 @@
+isogram?: function [word][
+    letters: word | lower | split | select => lower?
+    (size unique letters) = size letters
+]
