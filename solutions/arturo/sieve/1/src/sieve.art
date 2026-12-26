@@ -1,0 +1,11 @@
+primes: function [limit][
+    marks: array.of: inc limit false
+    if limit < 2 -> return []
+    loop 2..limit 'i [
+        if or? marks\[i] -> (i * 2) > limit -> continue
+        loop (range.step: i (i * 2) limit) 'mult 
+            -> marks\[mult]: true 
+    ]
+    fold.seed:[] 2..limit [acc i]
+        -> marks\[i] ? -> acc -> acc ++ i
+]
