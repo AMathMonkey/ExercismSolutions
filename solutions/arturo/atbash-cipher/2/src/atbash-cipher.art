@@ -1,0 +1,24 @@
+flipChar: function [char][
+    to :char sum @[to :integer 'z', neg to :integer char, to :integer 'a']
+]
+
+flipChars: function [block][
+    block 
+    | map 'c -> switch lower? c -> flipChar c -> c
+    | join
+]
+
+encode: function [phrase][
+    phrase 
+    | lower
+    | select 'c -> or? lower? c -> numeric? c
+    | flipChars
+    | split.every: 5
+    | join.with: ' '
+]
+
+decode: function [phrase][
+    phrase
+    | filter => whitespace?
+    | flipChars
+]
