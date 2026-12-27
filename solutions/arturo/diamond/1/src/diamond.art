@@ -1,0 +1,15 @@
+mirror: function [block][
+    prepend block reverse drop block
+]
+
+diamond: function.import:[mirror] [letter][ 
+    len: sum @[to :integer letter, neg to :integer 'A', 1]
+    map 'A'..letter 'c [
+        row: pad "" len
+        row\[(to :integer c) - to :integer 'A']: c
+        reverse mirror row
+    ]
+    | reverse 
+    | mirror 
+    | join.lines
+]
