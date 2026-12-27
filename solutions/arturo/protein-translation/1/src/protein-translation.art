@@ -1,0 +1,21 @@
+inverted: #[
+    Methionine: ["AUG"]
+    Phenylalanine: ["UUU" "UUC"]
+    Leucine: ["UUA" "UUG"]
+    Serine: ["UCU" "UCC" "UCA" "UCG"]
+    Tyrosine: ["UAU" "UAC"]
+    Cysteine: ["UGU" "UGC"]
+    Tryptophan: ["UGG"]
+    STOP: ["UAA" "UAG" "UGA"]
+]
+mappings: #[]
+loop inverted [acid codons][
+    loop codons => [set mappings & acid]
+]
+
+toProteins: function [strand][
+    res: split.every: 3 strand
+    | map [s][switch key? mappings s -> get mappings s -> null] 
+    | collect => [& <> "STOP"]
+    switch some? res => null? -> null -> res
+]
