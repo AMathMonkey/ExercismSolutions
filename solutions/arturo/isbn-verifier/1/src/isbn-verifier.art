@@ -1,0 +1,14 @@
+valid?: function [isbn][
+    filtered: filter isbn => [& = '-']
+    if 10 <> size filtered -> return false
+    sumv: 0
+    loop.with: 'i filtered 'c [
+        d: when [
+            numeric? c -> to :integer to :string c
+            and? -> i = 9 -> c = 'X' -> 10
+            true -> return false
+        ]
+        'sumv + d * 10 - i
+    ]
+    zero? sumv % 11
+]
