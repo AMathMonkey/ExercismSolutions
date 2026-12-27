@@ -1,0 +1,27 @@
+findFewestCoins: function [coins target][
+    if target < 0 -> return null
+    memo: #[]
+
+    recur: function [money][
+        when.has: target [
+            [=money] -> []
+            [<money] -> null
+            true [
+                key: to :string money
+                if key? memo key -> return memo\[key]
+
+                best: null
+                loop coins 'coin [
+                    sub: recur add money coin
+                    unless null? sub [
+                        candidate: prepend sub coin
+                        if or? null? best -> (size candidate) < (size best) ->
+                            best: candidate
+                    ]
+                ]
+                memo\[key]: <= best
+            ]
+        ]
+    ]
+    recur 0
+]
