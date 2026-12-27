@@ -1,0 +1,6 @@
+countWords: function [sentence][
+    sentence
+    | lower
+    | match {/(\w('\w)*)+/} 
+    | tally
+]
